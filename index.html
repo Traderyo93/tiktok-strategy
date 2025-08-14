@@ -1,0 +1,1275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>TikTok Strategy</title>
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="TikTok">
+    <link rel="apple-touch-icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' fill='%23ff69b4'/><text x='50' y='65' font-size='60' text-anchor='middle' fill='white'>💗</text></svg>">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: linear-gradient(135deg, #ff69b4 0%, #ff1493 100%);
+            min-height: 100vh;
+            color: #333;
+            padding: 0;
+            overflow-x: hidden;
+        }
+        
+        .app-container {
+            max-width: 100%;
+            margin: 0;
+            background: #fff;
+            min-height: 100vh;
+            position: relative;
+            padding-bottom: 70px;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #ff69b4, #ff1493);
+            color: white;
+            padding: 15px;
+            text-align: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 4px 20px rgba(255, 20, 147, 0.3);
+        }
+        
+        .header h1 {
+            font-size: 1.3em;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+        }
+        
+        .date-display {
+            font-size: 0.8em;
+            opacity: 0.95;
+            margin-top: 3px;
+        }
+        
+        .countdown {
+            margin: 12px;
+            padding: 15px;
+            background: linear-gradient(135deg, #ff69b4, #ff1493);
+            color: white;
+            border-radius: 20px;
+            text-align: center;
+            box-shadow: 0 8px 25px rgba(255, 20, 147, 0.3);
+        }
+        
+        .countdown-label {
+            font-size: 0.85em;
+            opacity: 0.95;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        .countdown-time {
+            font-size: 2.2em;
+            font-weight: 900;
+            margin: 5px 0;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+        }
+        
+        .countdown-action {
+            font-size: 1em;
+            font-weight: 600;
+            opacity: 0.95;
+        }
+        
+        .quick-stats {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 8px;
+            margin: 12px;
+        }
+        
+        .stat-card {
+            background: white;
+            padding: 12px 8px;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+            border: 2px solid #ffebf5;
+        }
+        
+        .stat-value {
+            font-size: 1.3em;
+            font-weight: 900;
+            color: #ff1493;
+        }
+        
+        .stat-label {
+            font-size: 0.7em;
+            color: #666;
+            margin-top: 2px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        
+        .content-card {
+            margin: 12px;
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 6px 20px rgba(0,0,0,0.08);
+        }
+        
+        .card-header {
+            background: linear-gradient(135deg, #ffb6c1, #ff69b4);
+            color: white;
+            padding: 12px 15px;
+            font-weight: 700;
+            font-size: 0.95em;
+            letter-spacing: 0.5px;
+        }
+        
+        .video-item {
+            padding: 15px;
+            border-bottom: 1px solid #ffebf5;
+            position: relative;
+        }
+        
+        .video-item:last-child {
+            border-bottom: none;
+        }
+        
+        .video-time {
+            display: inline-block;
+            background: #ff69b4;
+            color: white;
+            padding: 4px 10px;
+            border-radius: 12px;
+            font-size: 0.75em;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+        
+        .video-title {
+            font-size: 0.95em;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 8px;
+            line-height: 1.3;
+        }
+        
+        .video-details {
+            background: #fff0f7;
+            padding: 10px;
+            border-radius: 12px;
+            margin: 8px 0;
+        }
+        
+        .detail-row {
+            display: flex;
+            align-items: center;
+            margin: 5px 0;
+            font-size: 0.85em;
+        }
+        
+        .detail-icon {
+            width: 20px;
+            margin-right: 8px;
+        }
+        
+        .budget-badge {
+            display: inline-block;
+            background: #4caf50;
+            color: white;
+            padding: 3px 8px;
+            border-radius: 10px;
+            font-size: 0.75em;
+            font-weight: 700;
+        }
+        
+        .tier-badge {
+            display: inline-block;
+            background: #ffd700;
+            color: #333;
+            padding: 3px 8px;
+            border-radius: 10px;
+            font-size: 0.7em;
+            font-weight: 700;
+            margin-left: 5px;
+        }
+        
+        .hashtags {
+            font-size: 0.75em;
+            color: #ff69b4;
+            margin-top: 5px;
+            line-height: 1.4;
+            word-break: break-word;
+        }
+        
+        .schedule-item {
+            padding: 12px 15px;
+            border-bottom: 1px solid #ffebf5;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        
+        .schedule-item:last-child {
+            border-bottom: none;
+        }
+        
+        .schedule-time {
+            font-weight: 900;
+            color: #ff1493;
+            font-size: 1em;
+            min-width: 50px;
+        }
+        
+        .schedule-info {
+            flex: 1;
+            margin: 0 12px;
+        }
+        
+        .schedule-task {
+            font-weight: 600;
+            font-size: 0.9em;
+            color: #333;
+        }
+        
+        .schedule-desc {
+            font-size: 0.75em;
+            color: #666;
+            margin-top: 2px;
+        }
+        
+        .check-button {
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            border: 2px solid #ff69b4;
+            background: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.8em;
+        }
+        
+        .check-button.done {
+            background: #ff69b4;
+            color: white;
+        }
+        
+        .action-buttons {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+            margin: 12px;
+        }
+        
+        .action-btn {
+            background: linear-gradient(135deg, #ff69b4, #ff1493);
+            color: white;
+            border: none;
+            padding: 14px;
+            border-radius: 15px;
+            font-weight: 700;
+            font-size: 0.9em;
+            box-shadow: 0 4px 15px rgba(255, 20, 147, 0.3);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 5px;
+        }
+        
+        .action-btn.secondary {
+            background: white;
+            color: #ff1493;
+            border: 2px solid #ff69b4;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+        }
+        
+        .boost-trigger {
+            padding: 12px 15px;
+            border-bottom: 1px solid #ffebf5;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .boost-trigger:last-child {
+            border-bottom: none;
+        }
+        
+        .trigger-metric {
+            font-weight: 700;
+            font-size: 0.9em;
+            color: #333;
+        }
+        
+        .trigger-threshold {
+            color: #ff1493;
+            font-weight: 900;
+            font-size: 0.85em;
+        }
+        
+        .trigger-action {
+            background: #4caf50;
+            color: white;
+            padding: 4px 10px;
+            border-radius: 10px;
+            font-size: 0.75em;
+            font-weight: 700;
+        }
+        
+        .navigation {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: white;
+            border-top: 1px solid #ffebf5;
+            display: flex;
+            justify-content: space-around;
+            padding: 8px 0 20px 0;
+            box-shadow: 0 -4px 20px rgba(0,0,0,0.08);
+        }
+        
+        .nav-item {
+            text-align: center;
+            padding: 8px;
+            color: #999;
+            text-decoration: none;
+            flex: 1;
+            transition: all 0.3s;
+        }
+        
+        .nav-item.active {
+            color: #ff1493;
+        }
+        
+        .nav-icon {
+            font-size: 1.3em;
+            display: block;
+            margin-bottom: 3px;
+        }
+        
+        .nav-label {
+            font-size: 0.65em;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        
+        .tab-content {
+            display: none;
+        }
+        
+        .tab-content.active {
+            display: block;
+        }
+        
+        .alert-banner {
+            background: #ff1493;
+            color: white;
+            padding: 12px;
+            margin: 12px;
+            border-radius: 15px;
+            text-align: center;
+            font-weight: 700;
+            animation: pulse 2s infinite;
+            box-shadow: 0 4px 15px rgba(255, 20, 147, 0.4);
+        }
+        
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); opacity: 1; }
+            50% { transform: scale(1.02); opacity: 0.95; }
+        }
+        
+        .trip-day {
+            padding: 12px 15px;
+            border-bottom: 1px solid #ffebf5;
+        }
+        
+        .trip-date {
+            font-weight: 900;
+            color: #ff1493;
+            font-size: 0.9em;
+        }
+        
+        .trip-location {
+            font-size: 0.8em;
+            color: #666;
+            margin-top: 2px;
+        }
+        
+        .trip-content {
+            font-size: 0.75em;
+            color: #333;
+            margin-top: 5px;
+            line-height: 1.4;
+        }
+        
+        .collapsed {
+            display: none;
+        }
+        
+        .expand-btn {
+            background: #ff69b4;
+            color: white;
+            border: none;
+            padding: 8px 15px;
+            border-radius: 12px;
+            font-size: 0.8em;
+            font-weight: 700;
+            margin: 10px 15px;
+            width: calc(100% - 30px);
+        }
+    </style>
+</head>
+<body>
+    <div class="app-container">
+        <div class="header">
+            <h1>💗 TIKTOK STRATEGY</h1>
+            <div class="date-display" id="currentDate"></div>
+        </div>
+        
+        <!-- Today Tab -->
+        <div id="todayTab" class="tab-content active">
+            <div class="countdown">
+                <div class="countdown-label">Next Action</div>
+                <div class="countdown-time" id="countdownTime">--:--</div>
+                <div class="countdown-action" id="countdownAction">Loading...</div>
+            </div>
+            
+            <div class="quick-stats">
+                <div class="stat-card">
+                    <div class="stat-value" id="todayLocation">📍</div>
+                    <div class="stat-label">Location</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value" id="todayBudget">£--</div>
+                    <div class="stat-label">Today's Budget</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value" id="todayViews">--K</div>
+                    <div class="stat-label">Expected Views</div>
+                </div>
+            </div>
+            
+            <div id="alertBanner" class="alert-banner" style="display: none;">
+                🚨 ACTION REQUIRED NOW!
+            </div>
+            
+            <div class="content-card">
+                <div class="card-header">🎬 TODAY'S VIDEOS</div>
+                <div id="todayVideos">
+                    <!-- Videos will be populated here -->
+                </div>
+            </div>
+            
+            <div class="content-card">
+                <div class="card-header">⏰ DAILY SCHEDULE</div>
+                <div id="dailySchedule">
+                    <!-- Schedule will be populated here -->
+                </div>
+            </div>
+            
+            <div class="action-buttons">
+                <button class="action-btn" onclick="markPosted('morning')">
+                    ✅ Morning Posted
+                </button>
+                <button class="action-btn" onclick="markPosted('evening')">
+                    ✅ Evening Posted
+                </button>
+                <button class="action-btn secondary" onclick="checkTriggers()">
+                    📊 Check Triggers
+                </button>
+                <button class="action-btn secondary" onclick="openTikTok()">
+                    📱 Open TikTok
+                </button>
+            </div>
+        </div>
+        
+        <!-- Triggers Tab -->
+        <div id="triggersTab" class="tab-content">
+            <div class="content-card">
+                <div class="card-header">⚡ 15-MINUTE BOOST TRIGGERS</div>
+                <div class="boost-trigger">
+                    <div>
+                        <div class="trigger-metric">Engagement Rate</div>
+                        <div class="trigger-threshold">>4%</div>
+                    </div>
+                    <div class="trigger-action">+50% budget</div>
+                </div>
+                <div class="boost-trigger">
+                    <div>
+                        <div class="trigger-metric">Comments</div>
+                        <div class="trigger-threshold">>10 in 15 mins</div>
+                    </div>
+                    <div class="trigger-action">+25% budget</div>
+                </div>
+                <div class="boost-trigger">
+                    <div>
+                        <div class="trigger-metric">Shares</div>
+                        <div class="trigger-threshold">>5 in 15 mins</div>
+                    </div>
+                    <div class="trigger-action">+75% budget</div>
+                </div>
+                <div class="boost-trigger">
+                    <div>
+                        <div class="trigger-metric">Profile Clicks</div>
+                        <div class="trigger-threshold">>20 in 15 mins</div>
+                    </div>
+                    <div class="trigger-action">+50% budget</div>
+                </div>
+                <div class="boost-trigger">
+                    <div>
+                        <div class="trigger-metric">ALL Triggers</div>
+                        <div class="trigger-threshold">Multiple hit</div>
+                    </div>
+                    <div class="trigger-action">DOUBLE!</div>
+                </div>
+            </div>
+            
+            <div class="content-card">
+                <div class="card-header">📱 HOW TO CHECK</div>
+                <div style="padding: 15px;">
+                    <div style="margin-bottom: 12px;">
+                        <strong style="color: #ff1493;">Step 1:</strong> Open TikTok Analytics
+                    </div>
+                    <div style="margin-bottom: 12px;">
+                        <strong style="color: #ff1493;">Step 2:</strong> Calculate engagement:<br>
+                        <span style="font-size: 0.85em; color: #666;">(Likes + Comments + Shares) ÷ Views × 100</span>
+                    </div>
+                    <div style="margin-bottom: 12px;">
+                        <strong style="color: #ff1493;">Step 3:</strong> Count interactions in first 15 mins
+                    </div>
+                    <div>
+                        <strong style="color: #ff1493;">Step 4:</strong> Boost in Ads Manager if triggers hit
+                    </div>
+                </div>
+            </div>
+            
+            <div class="content-card">
+                <div class="card-header">💰 BUDGET BOOSTS</div>
+                <div style="padding: 15px; font-size: 0.85em;">
+                    <div style="margin-bottom: 8px;">
+                        <strong>Monaco:</strong> +£25 (Peak luxury content)
+                    </div>
+                    <div style="margin-bottom: 8px;">
+                        <strong>French Riviera:</strong> +£15 (High aspiration)
+                    </div>
+                    <div style="margin-bottom: 8px;">
+                        <strong>Tuscany:</strong> +£15 (Aesthetic content)
+                    </div>
+                    <div style="margin-bottom: 8px;">
+                        <strong>Barcelona:</strong> +£10 (City content)
+                    </div>
+                    <div>
+                        <strong>Base:</strong> £12 morning / £22 evening
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Schedule Tab -->
+        <div id="scheduleTab" class="tab-content">
+            <div class="content-card">
+                <div class="card-header">📅 FULL TRIP SCHEDULE</div>
+                <div id="tripSchedule">
+                    <!-- Trip schedule will be populated here -->
+                </div>
+                <button class="expand-btn" onclick="toggleSchedule()">Show More Days</button>
+            </div>
+        </div>
+        
+        <div class="navigation">
+            <a href="#" class="nav-item active" onclick="showTab('today', this)">
+                <span class="nav-icon">📱</span>
+                <span class="nav-label">Today</span>
+            </a>
+            <a href="#" class="nav-item" onclick="showTab('triggers', this)">
+                <span class="nav-icon">⚡</span>
+                <span class="nav-label">Triggers</span>
+            </a>
+            <a href="#" class="nav-item" onclick="showTab('schedule', this)">
+                <span class="nav-icon">📅</span>
+                <span class="nav-label">Schedule</span>
+            </a>
+        </div>
+    </div>
+
+    <script>
+        // Complete schedule data with all the new content
+        const fullSchedule = {
+            "2025-08-14": {
+                location: "Marbella",
+                budget: 25,
+                morning: null,
+                evening: {
+                    title: "Day 5 in Marbella - nobody prepared me for this...",
+                    content: "Hook: Day 5 reality check | Reality shots of toddler chaos | Solutions that work | CTA: Your biggest holiday reality?",
+                    budget: 25,
+                    tier: null,
+                    hashtags: "#mumlife #mumfashion #hanmorganstyle #toddlermum #marbella #spain #holidayreality"
+                }
+            },
+            "2025-08-15": {
+                location: "Marbella",
+                budget: 34,
+                morning: {
+                    title: "Getting ready for another pool day in Spain",
+                    content: "GRWM for 35°C with toddler | Skincare & SPF routine | Toddler sun protection | Full outfit reveal",
+                    budget: 12,
+                    hashtags: "#GRWM #mumstyle #marbella #spain #mumfashion #hanmorganstyle"
+                },
+                evening: {
+                    title: "Full day in Marbella with a toddler - the good, bad & chaotic",
+                    content: "24 hours with 2-year-old | Beach attempts | Siesta struggles | Restaurant reality | Would I do it again?",
+                    budget: 22,
+                    hashtags: "#mumlife #dailyvlog #marbella #toddlerlife #mumtok #hanmorganstyle"
+                }
+            },
+            "2025-08-16": {
+                location: "Marbella",
+                budget: 34,
+                morning: {
+                    title: "What I'm actually wearing in 35°C Spanish heat",
+                    content: "Outfit reality check | Morning breathable fabrics | Midday changes | Evening dinner look | Skip these 3 items",
+                    budget: 12,
+                    hashtags: "#OOTD #mumfashion #spain #holidaystyle #hanmorganstyle"
+                },
+                evening: {
+                    title: "Things nobody tells you about Spanish holidays with kids",
+                    content: "5 shocking discoveries | Late dinner culture | Siesta reality | Beach truth | Playground culture | Best discovery",
+                    budget: 22,
+                    hashtags: "#mumlife #spain #travelwithtoddler #realitycheck #hanmorganstyle"
+                }
+            },
+            "2025-08-17": {
+                location: "Marbella",
+                budget: 34,
+                morning: {
+                    title: "Saturday morning routine in our Spanish villa",
+                    content: "Slow Saturday vibes | Natural light wake up | Local breakfast prep | Toddler morning | Day planning",
+                    budget: 12,
+                    hashtags: "#GRWM #slowliving #marbella #mumlife #hanmorganstyle"
+                },
+                evening: {
+                    title: "Our Saturday in Marbella - beaches, tapas & toddler chaos",
+                    content: "Full day vlog | Beach morning | Tapas adventure | Pool afternoon | Evening old town stroll",
+                    budget: 22,
+                    hashtags: "#dailyvlog #marbella #mumlife #weekendvibes #hanmorganstyle"
+                }
+            },
+            "2025-08-18": {
+                location: "Marbella",
+                budget: 39,
+                morning: {
+                    title: "Sunday GRWM in Marbella - last full day edition",
+                    content: "Last day GRWM | Post-sun skincare | Outfit debate | 2-minute mum makeup | Ready for adventure",
+                    budget: 12,
+                    hashtags: "#GRWM #sundayvibes #marbella #mumfashion #hanmorganstyle"
+                },
+                evening: {
+                    title: "Last day in Marbella - doing everything we missed",
+                    content: "24 hours left cramming | Morning market finds | Hidden beach discovery | Best paella | Planning return",
+                    budget: 27,
+                    tier: "TIER 1",
+                    hashtags: "#marbella #lastday #mumlife #traveldiaries #hanmorganstyle"
+                }
+            },
+            "2025-08-19": {
+                location: "Marbella",
+                budget: 34,
+                morning: {
+                    title: "Packing outfit - 10 hour drive with toddler ahead",
+                    content: "Dressing for chaos | Comfort fabrics | Practical pockets | Hands-free accessories | Cute but ready",
+                    budget: 12,
+                    hashtags: "#OOTD #travelday #mumfashion #roadtrip #hanmorganstyle"
+                },
+                evening: {
+                    title: "Marbella honest review - would we come back?",
+                    content: "Brutally honest review | Pros: weather, beaches | Cons: crowds, prices | Hidden gems | Final verdict",
+                    budget: 22,
+                    hashtags: "#marbella #review #mumlife #travelreview #hanmorganstyle"
+                }
+            },
+            "2025-08-20": {
+                location: "Travel Day",
+                budget: 34,
+                morning: {
+                    title: "Getting ready in a car - road trip morning routine",
+                    content: "GRWM at service station | Face refresh routine | Hair fix with dry shampoo | Outfit adjustment | Toddler prep",
+                    budget: 12,
+                    hashtags: "#GRWM #roadtrip #travelday #mumlife #hanmorganstyle"
+                },
+                evening: {
+                    title: "10 hour drive with toddler - how we survived",
+                    content: "Marbella to Barcelona survival | Entertainment kit | Stop strategy | Meltdown management | Was it worth it?",
+                    budget: 22,
+                    hashtags: "#roadtrip #travelwithtoddler #mumhacks #barcelona #hanmorganstyle"
+                }
+            },
+            "2025-08-21": {
+                location: "Barcelona",
+                budget: 44,
+                morning: {
+                    title: "Barcelona morning - getting ready to explore",
+                    content: "First morning GRWM | City outfit planning | Walking-friendly choices | Stroller vs carrier | Ready for Las Ramblas",
+                    budget: 17,
+                    hashtags: "#GRWM #barcelona #citybreak #mumfashion #hanmorganstyle"
+                },
+                evening: {
+                    title: "24 hours in Barcelona with toddler - actually doable?",
+                    content: "Testing toddler-friendliness | Park Güell attempt | Tapas success | Beach vs city | Barcelona verdict",
+                    budget: 27,
+                    tier: "TIER 1",
+                    hashtags: "#barcelona #citybreak #mumlife #travelwithtoddler #hanmorganstyle"
+                }
+            },
+            "2025-08-22": {
+                location: "St Tropez",
+                budget: 49,
+                morning: {
+                    title: "What to wear in St Tropez (when you're not rich)",
+                    content: "Budget St Tropez outfit | High street finds styled up | Accessories elevate | Confidence tips | Final look",
+                    budget: 17,
+                    hashtags: "#OOTD #stropez #frenchriviera #mumfashion #hanmorganstyle"
+                },
+                evening: {
+                    title: "St Tropez expectation vs reality - mum edition",
+                    content: "What I expected vs got | Glam expectations | €30 parking reality | Beautiful surprises | What I'd do differently",
+                    budget: 32,
+                    tier: "TIER 1",
+                    hashtags: "#stropez #frenchriviera #realitycheck #mumlife #hanmorganstyle"
+                }
+            },
+            "2025-08-23": {
+                location: "St Tropez",
+                budget: 49,
+                morning: {
+                    title: "French Riviera morning routine in our rental",
+                    content: "Riviera mornings | Balcony coffee | Croissant run | French style attempt | Beach or market planning",
+                    budget: 17,
+                    hashtags: "#GRWM #frenchriviera #stropez #mumlife #hanmorganstyle"
+                },
+                evening: {
+                    title: "Day trip around St Tropez - best spots with kids",
+                    content: "St Tropez with toddler guide | Plage des Salins | Local bistro find | Azur Park review | Free sunset spot",
+                    budget: 32,
+                    tier: "TIER 1",
+                    hashtags: "#stropez #familytravel #frenchriviera #mumlife #hanmorganstyle"
+                }
+            },
+            "2025-08-24": {
+                location: "Cannes",
+                budget: 49,
+                morning: {
+                    title: "Packing up in St Tropez - Cannes outfit prep",
+                    content: "St Tropez to Cannes elevation | Slightly formal choices | Day to evening pieces | Toddler styling | Drive comfort",
+                    budget: 17,
+                    hashtags: "#OOTD #cannes #frenchriviera #mumfashion #hanmorganstyle"
+                },
+                evening: {
+                    title: "First night in Cannes - is it really that fancy?",
+                    content: "Cannes intimidation gone | Croisette reality | Normal prices 2 streets back | Free beach discovery | Magic is free",
+                    budget: 32,
+                    tier: "TIER 1",
+                    hashtags: "#cannes #frenchriviera #mumlife #luxurytravel #hanmorganstyle"
+                }
+            },
+            "2025-08-25": {
+                location: "Cannes",
+                budget: 49,
+                morning: {
+                    title: "Sunday morning in Cannes - market day routine",
+                    content: "Market day GRWM | French girl makeup attempt | Market outfit styling | Stroller vs carrier | Ready for treasures",
+                    budget: 17,
+                    hashtags: "#GRWM #cannes #sundaymarket #mumfashion #hanmorganstyle"
+                },
+                evening: {
+                    title: "Full day in Cannes - budget family edition",
+                    content: "Cannes on €100 challenge | Free beach morning | Old town exploration | Local gelato | Free sunset spot",
+                    budget: 32,
+                    tier: "TIER 1",
+                    hashtags: "#cannes #budgettravel #familytravel #mumlife #hanmorganstyle"
+                }
+            },
+            "2025-08-26": {
+                location: "Monaco",
+                budget: 59,
+                morning: {
+                    title: "What to wear in Monaco when you're not a millionaire",
+                    content: "Monaco for normal people | Clean lines formula | Making Zara expensive | Details matter | Own it with confidence",
+                    budget: 22,
+                    hashtags: "#OOTD #monaco #mumfashion #budgetstyle #hanmorganstyle"
+                },
+                evening: {
+                    title: "48 hours in Monaco - worth the hype?",
+                    content: "Monaco mind blown | Ferrari taxis & €25 coffee | Free palace gardens | Hidden normal Monaco | Final verdict",
+                    budget: 37,
+                    tier: "TIER 1 MEGA",
+                    hashtags: "#monaco #luxurytravel #mumlife #travelreview #hanmorganstyle"
+                }
+            },
+            "2025-08-27": {
+                location: "Genoa",
+                budget: 34,
+                morning: {
+                    title: "Leaving Monaco GRWM - Italy bound",
+                    content: "Monaco to Italy comfort | Travel outfit choices | 5-hour drive prep | Quick makeup | Italian adventure begins",
+                    budget: 12,
+                    hashtags: "#GRWM #roadtrip #italy #mumfashion #hanmorganstyle"
+                },
+                evening: {
+                    title: "Italian coastal drive - unexpected discoveries",
+                    content: "Insane Monaco to Genoa drive | Must-make stops | Hidden beaches found | Genoa impressions | First Italian meal",
+                    budget: 22,
+                    hashtags: "#italy #roadtrip #genoa #traveldiaries #hanmorganstyle"
+                }
+            },
+            "2025-08-28": {
+                location: "Umbria",
+                budget: 34,
+                morning: {
+                    title: "Italian countryside morning - this is the dream",
+                    content: "Umbrian farmhouse wake up | Misty hills views | Italian coffee ritual | Garden toddler adventures | Doing nothing",
+                    budget: 12,
+                    hashtags: "#GRWM #umbria #italy #slowliving #hanmorganstyle"
+                },
+                evening: {
+                    title: "Day in Umbria - why nobody talks about this region",
+                    content: "Forget Tuscany, Umbria wins | Medieval village no tourists | Market day locals | €12 truffle pasta | Hidden gem",
+                    budget: 22,
+                    hashtags: "#umbria #italy #hiddengem #mumlife #hanmorganstyle"
+                }
+            },
+            "2025-08-29": {
+                location: "Tuscany",
+                budget: 49,
+                morning: {
+                    title: "Tuscany morning routine - living the Italian dream",
+                    content: "Slow Tuscan villa morning | Shutters & valley views | Local breakfast prep | Linen & sandals | Wine tasting plans",
+                    budget: 17,
+                    hashtags: "#GRWM #tuscany #italy #slowliving #hanmorganstyle"
+                },
+                evening: {
+                    title: "Perfect day in Tuscany with toddler",
+                    content: "Tuscany with 2-year-old works | Hill town exploration | Agriturismo find | Villa pool time | Sunset views worth it",
+                    budget: 32,
+                    tier: "TIER 1",
+                    hashtags: "#tuscany #italy #familytravel #mumlife #hanmorganstyle"
+                }
+            },
+            "2025-08-30": {
+                location: "Tuscany",
+                budget: 49,
+                morning: {
+                    title: "Tuscan picnic outfit - countryside chic attempt",
+                    content: "Dressing for Tuscan picnic | Floral midi choice | Sun hat & basket | Toddler coordination | Ready for wine",
+                    budget: 17,
+                    hashtags: "#OOTD #tuscany #picnicstyle #mumfashion #hanmorganstyle"
+                },
+                evening: {
+                    title: "Our Tuscan villa tour - is it worth the hype?",
+                    content: "Rented villa truth | The good: views, pool | Reality: no AC, mosquitos | Cost breakdown | 1000% worth it",
+                    budget: 32,
+                    tier: "TIER 1",
+                    hashtags: "#tuscany #villatour #italy #mumlife #hanmorganstyle"
+                }
+            },
+            "2025-08-31": {
+                location: "Tuscany",
+                budget: 49,
+                morning: {
+                    title: "Last morning in Tuscany - packing with heavy heart",
+                    content: "Leaving Tuscany GRWM | Final sunrise cappuccino | Wine bottle dilemma | Travel outfit | Planning return",
+                    budget: 17,
+                    hashtags: "#GRWM #tuscany #lastday #italy #hanmorganstyle"
+                },
+                evening: {
+                    title: "European holiday finale - Tuscany highlights reel",
+                    content: "3 weeks in - Tuscany wins | Best moments compilation | Food perfection | Italian warmth | Already missing this",
+                    budget: 32,
+                    tier: "TIER 1",
+                    hashtags: "#tuscany #italy #travelfinale #mumlife #hanmorganstyle"
+                }
+            },
+            "2025-09-01": {
+                location: "Bern",
+                budget: 34,
+                morning: {
+                    title: "Italian to Swiss fashion - the style shift",
+                    content: "Tuscan sun to Swiss mountains | Climate layers | More structured style | Mountain chic | Ready for Bern",
+                    budget: 12,
+                    hashtags: "#OOTD #switzerland #bern #mumfashion #hanmorganstyle"
+                },
+                evening: {
+                    title: "First day in Switzerland - the culture shock is real",
+                    content: "Italy to Switzerland difference | €40 lunch prices | Perfect order | Stunning views | Affordable tips",
+                    budget: 22,
+                    hashtags: "#switzerland #bern #cultureshock #mumlife #hanmorganstyle"
+                }
+            },
+            "2025-09-02": {
+                location: "Bern",
+                budget: 34,
+                morning: {
+                    title: "Swiss Monday morning - surprisingly relaxed",
+                    content: "Monday in Bern different | Swiss bakery run | Weather layers | Rain gear prep | Old town plans",
+                    budget: 12,
+                    hashtags: "#GRWM #switzerland #mondayvibes #mumlife #hanmorganstyle"
+                },
+                evening: {
+                    title: "Full day in Bern - unexpected family paradise",
+                    content: "Bern with kids amazing | Free bear park | UNESCO old town | River swimming | Next level playgrounds",
+                    budget: 22,
+                    hashtags: "#bern #switzerland #familytravel #mumlife #hanmorganstyle"
+                }
+            },
+            "2025-09-03": {
+                location: "Reims",
+                budget: 34,
+                morning: {
+                    title: "Leaving Switzerland outfit - France bound again",
+                    content: "Switzerland to Champagne fit | 6-hour drive comfort | French style adjust | Snack pockets | Champagne ready",
+                    budget: 12,
+                    hashtags: "#OOTD #roadtrip #france #mumfashion #hanmorganstyle"
+                },
+                evening: {
+                    title: "Reims with family - champagne region reality check",
+                    content: "Champagne with toddler yes | Cathedral & walkable | Family champagne tours | Amazing park | Bistro perfection",
+                    budget: 22,
+                    hashtags: "#reims #champagne #france #familytravel #hanmorganstyle"
+                }
+            },
+            "2025-09-04": {
+                location: "Travel Day",
+                budget: 34,
+                morning: {
+                    title: "Last European morning - getting ready to go home",
+                    content: "Final France GRWM | Mixed emotions | Ferry comfort outfit | Souvenir check | Ready for home",
+                    budget: 12,
+                    hashtags: "#GRWM #lastday #france #mumlife #hanmorganstyle"
+                },
+                evening: {
+                    title: "4 weeks in Europe with toddler - everything I learned",
+                    content: "Survived 4 weeks | Best: slow travel | Mistake: wrong packing | Surprise wins | Kids adaptable | Planning next",
+                    budget: 22,
+                    hashtags: "#europe #travelwithtoddler #mumlife #lessons #hanmorganstyle"
+                }
+            },
+            "2025-09-05": {
+                location: "London",
+                budget: 34,
+                morning: {
+                    title: "Back to London reality - post-holiday GRWM",
+                    content: "European dream to London | Unpacking disaster | School run outfit | Tan fading | New perspective",
+                    budget: 12,
+                    hashtags: "#GRWM #london #backtolife #mumlife #hanmorganstyle"
+                },
+                evening: {
+                    title: "European trip final review - worth every penny?",
+                    content: "Total cost breakdown | Highlights reel | Travel lows | Final verdict | 100% worth it",
+                    budget: 22,
+                    hashtags: "#europe #travelreview #mumlife #worthit #hanmorganstyle"
+                }
+            }
+        };
+
+        const dailySchedule = [
+            { time: "09:30", task: "POST Morning Video", desc: "Upload + immediate promotion" },
+            { time: "09:31", task: "Engage 15 mins", desc: "Reply to all comments" },
+            { time: "09:46", task: "Check Triggers", desc: "Boost if metrics hit" },
+            { time: "11:00", task: "Comment Check", desc: "Catch delayed engagement" },
+            { time: "13:00", task: "Midday Sweep", desc: "Quick responses" },
+            { time: "19:30", task: "POST Evening Video", desc: "Upload + immediate promotion" },
+            { time: "19:31", task: "Engage 30 mins", desc: "Prime time responses" },
+            { time: "19:46", task: "Check Triggers", desc: "Evening boost check" },
+            { time: "20:15", task: "Cross-Engage", desc: "Comment on similar creators" },
+            { time: "21:30", task: "Final Check", desc: "Both videos cleanup" }
+        ];
+
+        // Initialize app
+        function initApp() {
+            updateDate();
+            updateTodayContent();
+            startCountdown();
+            setInterval(startCountdown, 30000); // Update every 30 seconds
+            checkAlerts();
+            setInterval(checkAlerts, 60000); // Check every minute
+        }
+
+        function updateDate() {
+            const today = new Date();
+            const options = { weekday: 'short', month: 'short', day: 'numeric' };
+            document.getElementById('currentDate').textContent = today.toLocaleDateString('en-UK', options).toUpperCase();
+        }
+
+        function updateTodayContent() {
+            const today = new Date();
+            const dateKey = formatDateKey(today);
+            const todayData = fullSchedule[dateKey] || fullSchedule["2025-08-14"];
+            
+            // Update stats
+            document.getElementById('todayLocation').textContent = todayData.location;
+            document.getElementById('todayBudget').textContent = `£${todayData.budget}`;
+            
+            // Calculate expected views
+            let expectedViews = todayData.budget * 0.5 + 5; // Simple calculation
+            document.getElementById('todayViews').textContent = `${expectedViews}K`;
+            
+            // Update videos
+            const videosDiv = document.getElementById('todayVideos');
+            videosDiv.innerHTML = '';
+            
+            if (todayData.morning) {
+                videosDiv.innerHTML += createVideoCard('MORNING (9:30 AM)', todayData.morning);
+            }
+            
+            if (todayData.evening) {
+                videosDiv.innerHTML += createVideoCard('EVENING (7:30 PM)', todayData.evening);
+            }
+            
+            // Update daily schedule
+            const scheduleDiv = document.getElementById('dailySchedule');
+            scheduleDiv.innerHTML = '';
+            
+            dailySchedule.forEach((item, index) => {
+                const now = new Date();
+                const itemTime = parseTime(item.time);
+                const isPast = now > itemTime;
+                
+                scheduleDiv.innerHTML += `
+                    <div class="schedule-item">
+                        <div class="schedule-time">${item.time}</div>
+                        <div class="schedule-info">
+                            <div class="schedule-task">${item.task}</div>
+                            <div class="schedule-desc">${item.desc}</div>
+                        </div>
+                        <div class="check-button ${isPast ? 'done' : ''}" onclick="toggleTask(${index})">
+                            ${isPast ? '✓' : ''}
+                        </div>
+                    </div>
+                `;
+            });
+            
+            // Update trip schedule
+            updateTripSchedule();
+        }
+
+        function createVideoCard(timeLabel, video) {
+            return `
+                <div class="video-item">
+                    <div class="video-time">${timeLabel}</div>
+                    ${video.tier ? `<span class="tier-badge">⭐ ${video.tier}</span>` : ''}
+                    <div class="video-title">${video.title}</div>
+                    <div class="video-details">
+                        <div class="detail-row">
+                            <span class="detail-icon">💰</span>
+                            <span class="budget-badge">£${video.budget}</span>
+                        </div>
+                        <div class="detail-row">
+                            <span class="detail-icon">📝</span>
+                            <span style="font-size: 0.8em;">${video.content}</span>
+                        </div>
+                    </div>
+                    <div class="hashtags">${video.hashtags}</div>
+                </div>
+            `;
+        }
+
+        function updateTripSchedule() {
+            const scheduleDiv = document.getElementById('tripSchedule');
+            scheduleDiv.innerHTML = '';
+            
+            let count = 0;
+            for (const [date, data] of Object.entries(fullSchedule)) {
+                const formattedDate = new Date(date).toLocaleDateString('en-UK', { 
+                    month: 'short', 
+                    day: 'numeric' 
+                });
+                
+                const isCollapsed = count > 5 ? 'collapsed' : '';
+                
+                scheduleDiv.innerHTML += `
+                    <div class="trip-day ${isCollapsed}">
+                        <div class="trip-date">${formattedDate} - ${data.location}</div>
+                        <div class="trip-location">Budget: £${data.budget}</div>
+                        <div class="trip-content">
+                            ${data.morning ? `AM: ${data.morning.title.substring(0, 40)}...` : ''}
+                            ${data.evening ? `<br>PM: ${data.evening.title.substring(0, 40)}...` : ''}
+                        </div>
+                    </div>
+                `;
+                count++;
+            }
+        }
+
+        function startCountdown() {
+            const now = new Date();
+            const currentMinutes = now.getHours() * 60 + now.getMinutes();
+            
+            const targets = [
+                { minutes: 570, label: "Morning Post" },  // 9:30
+                { minutes: 571, label: "Start Engaging" }, // 9:31
+                { minutes: 586, label: "Check Triggers" }, // 9:46
+                { minutes: 660, label: "Comment Check" },  // 11:00
+                { minutes: 780, label: "Midday Sweep" },   // 13:00
+                { minutes: 1170, label: "Evening Post" },  // 19:30
+                { minutes: 1171, label: "Start Engaging" },// 19:31
+                { minutes: 1186, label: "Check Triggers" },// 19:46
+                { minutes: 1215, label: "Cross-Engage" },  // 20:15
+                { minutes: 1290, label: "Final Check" }    // 21:30
+            ];
+            
+            let nextTarget = null;
+            for (const target of targets) {
+                if (currentMinutes < target.minutes) {
+                    nextTarget = target;
+                    break;
+                }
+            }
+            
+            if (!nextTarget) {
+                nextTarget = targets[0];
+                const tomorrow = new Date(now);
+                tomorrow.setDate(tomorrow.getDate() + 1);
+                tomorrow.setHours(9, 30, 0);
+                
+                const diff = tomorrow - now;
+                const hours = Math.floor(diff / (1000 * 60 * 60));
+                const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+                
+                document.getElementById('countdownTime').textContent = `${hours}:${minutes.toString().padStart(2, '0')}`;
+                document.getElementById('countdownAction').textContent = nextTarget.label;
+                return;
+            }
+            
+            const targetTime = new Date(now);
+            targetTime.setHours(Math.floor(nextTarget.minutes / 60));
+            targetTime.setMinutes(nextTarget.minutes % 60);
+            targetTime.setSeconds(0);
+            
+            const diff = targetTime - now;
+            const hours = Math.floor(diff / (1000 * 60 * 60));
+            const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+            
+            if (hours > 0) {
+                document.getElementById('countdownTime').textContent = `${hours}:${minutes.toString().padStart(2, '0')}`;
+            } else {
+                document.getElementById('countdownTime').textContent = `${minutes} MIN`;
+            }
+            document.getElementById('countdownAction').textContent = nextTarget.label.toUpperCase();
+        }
+
+        function checkAlerts() {
+            const now = new Date();
+            const currentTime = now.getHours() * 100 + now.getMinutes();
+            const alertBanner = document.getElementById('alertBanner');
+            
+            if (currentTime === 930 || currentTime === 1930) {
+                alertBanner.style.display = 'block';
+                alertBanner.textContent = currentTime === 930 ? 
+                    '🚨 POST MORNING VIDEO NOW!' : 
+                    '🚨 POST EVENING VIDEO NOW!';
+                
+                // Try to send notification if permissions granted
+                if ('Notification' in window && Notification.permission === 'granted') {
+                    new Notification('TikTok Time! 💗', {
+                        body: currentTime === 930 ? 'Post morning video!' : 'Post evening video!',
+                        icon: 'data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect width="100" height="100" fill="%23ff69b4"/></svg>'
+                    });
+                }
+            } else if (currentTime === 946 || currentTime === 1946) {
+                alertBanner.style.display = 'block';
+                alertBanner.textContent = '📊 CHECK BOOST TRIGGERS NOW!';
+            } else {
+                alertBanner.style.display = 'none';
+            }
+        }
+
+        function formatDateKey(date) {
+            const year = date.getFullYear();
+            const month = (date.getMonth() + 1).toString().padStart(2, '0');
+            const day = date.getDate().toString().padStart(2, '0');
+            return `${year}-${month}-${day}`;
+        }
+
+        function parseTime(timeStr) {
+            const [hours, minutes] = timeStr.split(':');
+            const date = new Date();
+            date.setHours(parseInt(hours), parseInt(minutes), 0);
+            return date;
+        }
+
+        function showTab(tabName, element) {
+            // Hide all tabs
+            document.querySelectorAll('.tab-content').forEach(tab => {
+                tab.classList.remove('active');
+            });
+            
+            // Remove active from all nav items
+            document.querySelectorAll('.nav-item').forEach(item => {
+                item.classList.remove('active');
+            });
+            
+            // Show selected tab
+            document.getElementById(tabName + 'Tab').classList.add('active');
+            
+            // Add active to clicked item
+            element.classList.add('active');
+        }
+
+        function toggleTask(index) {
+            const button = event.target;
+            button.classList.toggle('done');
+            button.textContent = button.classList.contains('done') ? '✓' : '';
+        }
+
+        function markPosted(time) {
+            alert(`✅ ${time === 'morning' ? 'Morning' : 'Evening'} video marked as posted!`);
+            // Could save to localStorage here
+        }
+
+        function checkTriggers() {
+            showTab('triggers', document.querySelectorAll('.nav-item')[1]);
+        }
+
+        function openTikTok() {
+            window.open('https://tiktok.com/@han.morgan', '_blank');
+        }
+
+        function toggleSchedule() {
+            const collapsed = document.querySelectorAll('.trip-day.collapsed');
+            const button = event.target;
+            
+            if (collapsed.length > 0) {
+                collapsed.forEach(day => day.classList.remove('collapsed'));
+                button.textContent = 'Show Less Days';
+            } else {
+                const days = document.querySelectorAll('.trip-day');
+                days.forEach((day, index) => {
+                    if (index > 5) day.classList.add('collapsed');
+                });
+                button.textContent = 'Show More Days';
+            }
+        }
+
+        // Request notification permission on load
+        if ('Notification' in window && Notification.permission === 'default') {
+            Notification.requestPermission();
+        }
+
+        // Initialize when page loads
+        document.addEventListener('DOMContentLoaded', initApp);
+    </script>
+</body>
+</html>
